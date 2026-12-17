@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagora Help — PDF Editor for Professionals</title>
+<meta name="description" content="How to use Pagora, the PDF editor for Mac: annotate, sign, OCR, convert, organize pages and protect PDFs.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f5f5f7; --text: #1d1d1f; --muted: #6e6e73;
+    --line: #e5e5ea; --accent: #0a66d8; --accent-soft: #e8f1fc; --kbd: #f2f2f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --panel: #232326; --text: #f5f5f7; --muted: #a1a1a6;
+      --line: #38383c; --accent: #4aa3ff; --accent-soft: #1d2a3a; --kbd: #2c2c30;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+  nav {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    background: var(--panel); border-right: 1px solid var(--line); padding: 28px 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .brand img { width: 36px; height: 36px; border-radius: 8px; }
+  .brand strong { font-size: 20px; letter-spacing: -0.01em; }
+  .tagline { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+  #filter {
+    width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--text); font: inherit; font-size: 14px; margin-bottom: 14px;
+  }
+  nav ul { list-style: none; margin: 0; padding: 0; }
+  nav li a {
+    display: block; padding: 5px 10px; border-radius: 6px; color: var(--text); font-size: 14px;
+  }
+  nav li a:hover { background: var(--accent-soft); text-decoration: none; }
+  nav li a.active { background: var(--accent); color: #fff; }
+  main { padding: 48px 56px 96px; max-width: 860px; }
+  header.hero { margin-bottom: 40px; }
+  header.hero h1 { font-size: 40px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
+  header.hero p { color: var(--muted); font-size: 18px; margin: 0; }
+  section { padding-top: 12px; margin-bottom: 40px; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: none; }
+  h2 { font-size: 26px; letter-spacing: -0.01em; margin: 24px 0 8px; }
+  h3 { font-size: 18px; margin: 22px 0 6px; }
+  p, li { margin: 6px 0; }
+  ul, ol { padding-left: 22px; }
+  kbd {
+    display: inline-block; min-width: 1.6em; padding: 1px 6px; border-radius: 5px;
+    background: var(--kbd); border: 1px solid var(--line); border-bottom-width: 2px;
+    font: 13px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; text-align: center;
+  }
+  .ui { font-weight: 600; }
+  .note {
+    background: var(--accent-soft); border-left: 3px solid var(--accent);
+    padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0;
+  }
+  .warn { background: #fff4e5; border-left-color: #e08a00; }
+  @media (prefers-color-scheme: dark) { .warn { background: #3a2c14; } }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  td:first-child { white-space: nowrap; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  .tabs span { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 14px; }
+  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 56px; }
+  .hidden { display: none; }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
+    main { padding: 28px 20px 64px; }
+    header.hero h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav aria-label="Help topics">
+    <div class="brand"><img src="icon.png" alt="" onerror="this.style.display='none'"><strong>Pagora</strong></div>
+    <p class="tagline">PDF Editor for Professionals</p>
+    <input id="filter" type="search" placeholder="Search help" aria-label="Search help">
+    <ul id="toc">
+      <li><a href="#getting-started">Getting started</a></li>
+      <li><a href="#layout">The Pagora window</a></li>
+      <li><a href="#annotate">Annotate</a></li>
+      <li><a href="#select">Select, move and resize</a></li>
+      <li><a href="#sign">Fill &amp; Sign</a></li>
+      <li><a href="#pages">Pages</a></li>
+      <li><a href="#ocr">OCR and scans</a></li>
+      <li><a href="#convert">Convert and export</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#protect">Protect</a></li>
+      <li><a href="#undo">Undo and redo</a></li>
+      <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+      <li><a href="#tips">Good to know</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#contact">Contact and support</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <h1>Pagora Help</h1>
+      <p>Edit, sign, convert and protect PDFs on your Mac. Everything runs on your Mac: no account, no uploads, no watermarks.</p>
+    </header>
+
+    <section id="getting-started">
+      <h2>Getting started</h2>
+      <p>Pagora needs macOS 13 Ventura or later.</p>
+      <ol>
+        <li><strong>Open a PDF.</strong> Choose <span class="ui">File › Open</span> (<kbd>⌘</kbd><kbd>O</kbd>), click <span class="ui">Open PDF</span> on the start screen, or drag a PDF onto the Pagora window.</li>
+        <li><strong>Pick a tool</strong> from the ribbon at the top of the window. Hover over any button to see what it does.</li>
+        <li><strong>Save</strong> with <kbd>⌘</kbd><kbd>S</kbd>, or <span class="ui">Save As</span> (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>) to keep the original untouched.</li>
+      </ol>
+      <p>From the start screen you can also turn scans or photos into a searchable PDF (<span class="ui">Images to PDF</span>) or make many PDFs searchable at once (<span class="ui">Batch OCR</span>).</p>
+    </section>
+
+    <section id="layout">
+      <h2>The Pagora window</h2>
+      <h3>Ribbon</h3>
+      <p>The ribbon across the top groups every tool into tabs:</p>
+      <div class="tabs"><span>Home</span><span>Annotate</span><span>Fill &amp; Sign</span><span>Pages</span><span>Convert</span><span>Tools</span><span>Protect</span></div>
+      <p>Undo and Redo sit at the far left of the ribbon. Search sits at the far right.</p>
+      <h3>Side rail</h3>
+      <p>The narrow column on the left opens three panels: <span class="ui">Pages</span> (thumbnails), <span class="ui">Search</span> results and <span class="ui">Comments</span>. Click the same icon again to hide the panel.</p>
+      <h3>Status bar</h3>
+      <p>The bar at the bottom shows the page number and lets you jump between pages. It also shows a dot when there are unsaved changes, and has switches for two-page view, dark reading mode and zoom.</p>
+    </section>
+
+    <section id="annotate">
+      <h2>Annotate</h2>
+      <p>Open the <span class="ui">Annotate</span> tab and choose a tool.</p>
+      <table>
+        <tr><th>Tool</th><th>How to use it</th></tr>
+        <tr><td>Highlight, Underline, Strikethrough</td><td>Drag across text.</td></tr>
+        <tr><td>Note</td><td>Click where you want the note. It's selected straight away so you can drag it into place. Double-click it to edit the text.</td></tr>
+        <tr><td>Text Box</td><td>Click to place a box of text on the page. Double-click to edit it.</td></tr>
+        <tr><td>Draw</td><td>Draw freehand with the mouse or trackpad.</td></tr>
+        <tr><td>Shapes</td><td>Rectangle, oval, line or arrow. Hold <kbd>⇧</kbd> for a square, a circle or a straight line. Turn on <span class="ui">Fill Shapes</span> in the shape menu for solid shapes.</td></tr>
+        <tr><td>Stamp</td><td>Approved, Reviewed, Received, Final, Draft, Confidential, Not Approved, Void, For Comment, or your own text, with an optional date and name line.</td></tr>
+        <tr><td>Eraser</td><td>Click an annotation to delete it.</td></tr>
+      </table>
+      <p>Use the colour and line-width controls in the ribbon to change the style. Highlights use the markup colour; everything else uses the pen colour.</p>
+      <p>With the Note or Text Box tool active, clicking an existing note or text box picks it up so you can move it.</p>
+    </section>
+
+    <section id="select">
+      <h2>Select, move and resize</h2>
+      <p>Choose the <span class="ui">Select</span> tool (the arrow), then:</p>
+      <ul>
+        <li><strong>Select:</strong> click a signature, drawing, shape, stamp, text box or note.</li>
+        <li><strong>Move:</strong> drag it.</li>
+        <li><strong>Resize:</strong> drag the blue handle at the corner. Text inside a text box scales with the box.</li>
+        <li><strong>Edit text:</strong> double-click a note or text box.</li>
+        <li><strong>Delete:</strong> press <kbd>Delete</kbd>.</li>
+        <li><strong>Deselect:</strong> press <kbd>Esc</kbd> or click an empty part of the page.</li>
+      </ul>
+      <p>The Select tool also fills in form fields: click a field and type.</p>
+    </section>
+
+    <section id="sign">
+      <h2>Fill &amp; Sign</h2>
+      <h3>Fill in a form</h3>
+      <p>If the PDF has form fields, click a field with the Select tool and type. For a form without fields, use a <span class="ui">Text Box</span>.</p>
+      <h3>Add a signature</h3>
+      <ol>
+        <li>Click <span class="ui">Signature</span> in the Fill &amp; Sign tab, or choose <span class="ui">Tools › Draw or Type Signature</span>.</li>
+        <li>Choose <span class="ui">Draw</span> to sign with the mouse or trackpad, or <span class="ui">Type</span> to type your name in a handwriting font.</li>
+        <li>Click on the page to place it. The signature is selected straight away so you can drag it into position and resize it with the corner handle.</li>
+      </ol>
+      <p>Pagora keeps your last five drawn signatures on your Mac so you can reuse them.</p>
+    </section>
+
+    <section id="pages">
+      <h2>Pages</h2>
+      <ul>
+        <li><strong>Reorder:</strong> drag thumbnails in the Pages panel.</li>
+        <li><strong>Rotate:</strong> <kbd>⌘</kbd><kbd>R</kbd> turns the current page right; <kbd>⌘</kbd><kbd>L</kbd> turns it left.</li>
+        <li><strong>Insert:</strong> a blank page, or pages from another PDF.</li>
+        <li><strong>Merge:</strong> add another PDF to the end of this one.</li>
+        <li><strong>Delete:</strong> remove the current page.</li>
+        <li><strong>Extract:</strong> save a range as a new PDF. Type ranges like <code>1-3, 5</code>.</li>
+        <li><strong>Split:</strong> save every page as its own PDF.</li>
+        <li><strong>Page numbers:</strong> add numbers to the bottom of every page.</li>
+      </ul>
+      <p>Right-click a thumbnail for more options.</p>
+    </section>
+
+    <section id="ocr">
+      <h2>OCR and scans</h2>
+      <p>OCR (optical character recognition) reads the text in scanned pages so you can search, select and copy it. It uses Apple's built-in text recognition and runs entirely on your Mac.</p>
+      <ul>
+        <li><strong>Make Searchable:</strong> <span class="ui">Convert › Make Searchable (OCR)</span> adds an invisible text layer to scanned pages. The pages look exactly the same.</li>
+        <li><strong>Language:</strong> choose a language in <span class="ui">Convert › OCR Language</span>, or leave it on Automatic.</li>
+        <li><strong>Batch OCR:</strong> choose several PDFs and a folder; Pagora saves searchable copies there and leaves the originals alone.</li>
+        <li><strong>Images to PDF:</strong> turns scans or photos into one searchable PDF (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>N</kbd>).</li>
+        <li><strong>Copy Page Text:</strong> copies the current page's text to the clipboard, running OCR first if the page is a scan.</li>
+      </ul>
+      <div class="note">For best results, scan at 300 dpi with the page straight and well lit.</div>
+    </section>
+
+    <section id="convert">
+      <h2>Convert and export</h2>
+      <ul>
+        <li><strong>Word (.docx):</strong> keeps text and basic formatting. Scanned pages are read with OCR first.</li>
+        <li><strong>Images:</strong> every page as a PNG or JPG at 200 dpi.</li>
+        <li><strong>Text formats:</strong> plain text, RTF or HTML.</li>
+      </ul>
+      <p>Find these in the <span class="ui">Convert</span> tab or the <span class="ui">Convert</span> menu.</p>
+    </section>
+
+    <section id="tools">
+      <h2>Tools</h2>
+      <ul>
+        <li><strong>Compress:</strong> re-saves images at screen quality and tells you how much smaller the file got. Pagora saves the result as a new file.</li>
+        <li><strong>Watermark:</strong> adds text such as DRAFT or CONFIDENTIAL across every page.</li>
+        <li><strong>Replace Text:</strong> covers words and types new ones in the same spot (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>F</kbd>). See the warning under <a href="#tips">Good to know</a>.</li>
+        <li><strong>Read Aloud:</strong> reads the selected text, or the whole current page if nothing is selected. Click again to stop.</li>
+        <li><strong>Dark reading mode:</strong> shows pages with dark backgrounds for night reading. It changes only the view, not the file.</li>
+        <li><strong>Comments panel:</strong> lists every note and comment; click one to jump to it (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>K</kbd>).</li>
+      </ul>
+    </section>
+
+    <section id="protect">
+      <h2>Protect</h2>
+      <ul>
+        <li><strong>Save with Password:</strong> saves a copy that needs a password to open. Keep the password safe: it can't be recovered.</li>
+        <li><strong>Remove Password:</strong> open the PDF with its password first, then choose <span class="ui">Remove Password</span> to save an unprotected copy.</li>
+      </ul>
+    </section>
+
+    <section id="undo">
+      <h2>Undo and redo</h2>
+      <p><kbd>⌘</kbd><kbd>Z</kbd> undoes and <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd> redoes any change, including page changes, OCR, watermarks and stamps, up to 30 steps.</p>
+    </section>
+
+    <section id="shortcuts">
+      <h2>Keyboard shortcuts</h2>
+      <table>
+        <tr><th>Shortcut</th><th>Action</th></tr>
+        <tr><td><kbd>⌘</kbd><kbd>O</kbd></td><td>Open a PDF</td></tr>
+        <tr><td><kbd>⇧</kbd><kbd>⌘</kbd><kbd>N</kbd></td><td>New PDF from images (with OCR)</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>S</kbd></td><td>Save</td></tr>
+        <tr><td><kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd></td><td>Save As</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>P</kbd></td><td>Print</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>Z</kbd> / <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd></td><td>Undo / Redo</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>F</kbd></td><td>Find</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>G</kbd> / <kbd>⇧</kbd><kbd>⌘</kbd><kbd>G</kbd></td><td>Find next / previous</td></tr>
+        <tr><td><kbd>⌥</kbd><kbd>⌘</kbd><kbd>F</kbd></td><td>Replace text</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>+</kbd> / <kbd>⌘</kbd><kbd>−</kbd></td><td>Zoom in / out</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>0</kbd></td><td>Fit to window</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>R</kbd> / <kbd>⌘</kbd><kbd>L</kbd></td><td>Rotate page right / left</td></tr>
+        <tr><td><kbd>⇧</kbd><kbd>⌘</kbd><kbd>K</kbd></td><td>Show comments</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>Delete the selected item</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Deselect</td></tr>
+        <tr><td><kbd>⇧</kbd> while drawing</td><td>Square, circle or straight line</td></tr>
+        <tr><td><kbd>⌘</kbd><kbd>?</kbd></td><td>Open this help (<span class="ui">Help › Pagora Help</span>)</td></tr>
+      </table>
+    </section>
+
+    <section id="tips">
+      <h2>Good to know</h2>
+      <div class="note warn"><strong>Replace Text doesn't remove the original words.</strong> It covers them and types new text on top; the old text is still in the file underneath. Don't use it to hide confidential information.</div>
+      <ul>
+        <li>Watermarks and page numbers are drawn into the pages. If you change your mind, undo them before saving.</li>
+        <li>Export to Word keeps text and basic formatting, but not images or complex layouts.</li>
+        <li>Undo keeps a full copy of the document for each step, so very large PDFs use more memory.</li>
+        <li>Use <span class="ui">Save As</span> when you want to keep the original file unchanged.</li>
+      </ul>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <h3>Search finds nothing in a scanned PDF</h3>
+      <p>Scanned pages are pictures of text. Run <span class="ui">Convert › Make Searchable (OCR)</span> first, then search again.</p>
+      <h3>OCR misreads words</h3>
+      <p>Set <span class="ui">Convert › OCR Language</span> to the document's language, and rescan at a higher resolution if you can.</p>
+      <h3>I can't edit a PDF</h3>
+      <p>The PDF may be password-protected or restricted. Open it with its password, then use <span class="ui">Protect › Remove Password</span> to save an editable copy.</p>
+      <h3>A stamp, note or signature won't move</h3>
+      <p>Switch to the <span class="ui">Select</span> tool (the arrow) first, then drag the item.</p>
+      <h3>The file got bigger after editing</h3>
+      <p>Use <span class="ui">Tools › Compress PDF</span> to shrink images inside the file.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <p>Pagora works entirely on your Mac. Your documents are never uploaded, and Pagora doesn't collect, store or share any personal data. There's no account and no tracking. Saved signatures and settings stay on your Mac.</p>
+      <p>Read the full <a href="privacy.html">privacy policy</a>.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact and support</h2>
+      <p>Found a problem or have an idea? Email <a href="mailto:pwreng@gmail.com?subject=Pagora%20support">pwreng@gmail.com</a> and put <strong>Pagora</strong> in the subject.</p>
+      <p>Please include your macOS version, the Pagora version (<span class="ui">Pagora › About Pagora</span>) and the steps that led to the problem.</p>
+      <p><a href="../">See more apps by Jang Uk Lee</a></p>
+    </section>
+
+    <footer>© 2026 Jang Uk Lee. Pagora is not affiliated with Adobe. PDF is an open standard (ISO 32000).</footer>
+  </main>
+</div>
+
+<script>
+  // Highlight the topic in view.
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function markActive() {
+    var current = 0;
+    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 120) current = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+  }
+  document.addEventListener('scroll', markActive, { passive: true });
+  markActive();
+
+  // Filter topics by words in their text.
+  document.getElementById('filter').addEventListener('input', function (e) {
+    var q = e.target.value.trim().toLowerCase();
+    sections.forEach(function (s, i) {
+      if (!s) return;
+      var match = !q || s.textContent.toLowerCase().indexOf(q) !== -1;
+      s.classList.toggle('hidden', !match);
+      links[i].parentElement.classList.toggle('hidden', !match);
+    });
+  });
+</script>
+</body>
+</html>
